@@ -1,0 +1,2 @@
+sap.ui.define([],function(){"use strict";return{sapDateTime:function(e){if(!e||String(e).length<8){return""}var r=String(e);var n=r.slice(0,4);var t=r.slice(4,6);var i=r.slice(6,8);var a=r.slice(8,10)||"00";var c=r.slice(10,12)||"00";return i+"."+t+"."+n+" "+a+":"+c},statusState:function(e){var r=String(e||"").toLowerCase();if(r==="new"||r==="open"){return"Warning"}if(r==="closed"||r==="completed"){return"Success"}if(r==="rejected"||r==="cancelled"){return"Error"}return"Information"}}});
+//# sourceMappingURL=formatter.js.map

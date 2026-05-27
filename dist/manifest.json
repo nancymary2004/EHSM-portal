@@ -1,0 +1,130 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "newehsm",
+    "type": "application",
+    "title": "EHSM Portal",
+    "description": "Safety Engineer Portal for Incident Management and Risk Assessment",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "loginService": {
+        "uri": "/sap/opu/odata/sap/ZEHSM_LOGIN_NA_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      },
+      "incidentService": {
+        "uri": "/sap/opu/odata/sap/ZEHSM_PROJECT_CDS/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      },
+      "riskService": {
+        "uri": "/sap/opu/odata/sap/ZEHSM_RISK_NA_CDS/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "newehsm.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "loginService",
+        "preload": false,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false,
+          "json": true
+        }
+      },
+      "incidentOData": {
+        "dataSource": "incidentService",
+        "preload": false,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false,
+          "json": true
+        }
+      },
+      "riskOData": {
+        "dataSource": "riskService",
+        "preload": false,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false,
+          "json": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "newehsm.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "Login",
+          "target": "Login"
+        },
+        {
+          "pattern": "dashboard",
+          "name": "Dashboard",
+          "target": "Dashboard"
+        }
+      ],
+      "targets": {
+        "Login": {
+          "viewName": "Login",
+          "viewLevel": 1
+        },
+        "Dashboard": {
+          "viewName": "Dashboard",
+          "viewLevel": 2
+        }
+      }
+    }
+  }
+}

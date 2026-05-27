@@ -1,0 +1,81 @@
+.ehsmBody {
+  background: #f5f6f8;
+}
+
+.ehsmLoginPage {
+  background: linear-gradient(135deg, #eef3f7 0%, #dfe8ec 52%, #f6f8f4 100%);
+}
+
+.ehsmLoginShell {
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.ehsmLoginPanel {
+  max-width: 28rem;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 1rem 2.5rem rgba(20, 35, 50, 0.16);
+  box-sizing: border-box;
+}
+
+.ehsmBrand {
+  gap: 0.875rem;
+}
+
+.ehsmBrandAvatar {
+  background: #0f6b5f;
+  color: #ffffff;
+}
+
+.ehsmLoginTitle {
+  font-size: 1.75rem;
+}
+
+.ehsmMuted {
+  color: #5d6872;
+}
+
+.ehsmDashboard {
+  background: #f5f6f8;
+}
+
+.ehsmPageContent {
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.ehsmWelcome {
+  gap: 1rem;
+  padding: 1rem 0 0.25rem;
+}
+
+.ehsmKpiRow {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ehsmKpiTile {
+  width: 12.5rem;
+}
+
+@media (max-width: 600px) {
+  .ehsmLoginShell {
+    padding: 1rem;
+  }
+
+  .ehsmLoginPanel {
+    padding: 1.25rem;
+  }
+
+  .ehsmWelcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ehsmKpiTile {
+    width: 100%;
+  }
+}

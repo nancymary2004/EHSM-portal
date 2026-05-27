@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"],function(e,n){"use strict";return e.extend("newehsm.Component",{metadata:{manifest:"json"},init:function(){e.prototype.init.apply(this,arguments);this.setModel(new n({loggedIn:false,userId:"",message:"",busy:false}),"session");this.setModel(new n({incidents:[],risks:[],incidentCount:0,riskCount:0,openIncidentCount:0,openRiskCount:0,lastUpdated:""}),"dashboard");this.getRouter().initialize()}})});
+//# sourceMappingURL=Component.js.map

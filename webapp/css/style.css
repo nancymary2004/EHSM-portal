@@ -1,0 +1,470 @@
+﻿.ehsmBody {
+  background: #f5f9fc;
+}
+
+/* Add decorative grid pattern to page background */
+.sapMPage.ehsmLoginPage::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle, rgba(47, 128, 237, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ehsmLoginPage {
+  background: linear-gradient(135deg, #F4F8FB 0%, #EAF2F8 50%, #F8FBFD 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.ehsmLoginPage::before {
+  content: "";
+  position: fixed;
+  top: -10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(47, 128, 237, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ehsmLoginPage::after {
+  content: "";
+  position: fixed;
+  bottom: -8%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(176, 210, 255, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+.ehsmLoginShell {
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.ehsmLoginShell::before {
+  content: "";
+  position: fixed;
+  top: 5%;
+  left: 2%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(100, 160, 255, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ehsmLoginShell::after {
+  content: "";
+  position: fixed;
+  bottom: 10%;
+  right: 3%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(47, 128, 237, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ehsmLoginPanel {
+  max-width: 28rem;
+  padding: 2.5rem;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  border-top: 4px solid #2f80ed;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 3;
+  backdrop-filter: blur(0.5px);
+}
+
+.ehsmLoginPanel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(47, 128, 237, 0.1), transparent);
+  border-radius: 8px 8px 0 0;
+  opacity: 0.5;
+}
+
+.ehsmLoginHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.ehsmLoginHeader::after {
+  content: "";
+  position: absolute;
+  bottom: -1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(47, 128, 237, 0.2), transparent);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+
+.ehsmBrand {
+  gap: 0.875rem;
+}
+
+.ehsmBrandAvatar {
+  background: linear-gradient(135deg, #0066cc 0%, #2f80ed 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.ehsmLoginTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #102a43;
+  margin: 0;
+}
+
+.ehsmLoginSubtitle {
+  font-size: 1rem;
+  color: #5e6c84;
+  margin: 0.25rem 0 0;
+}
+
+.ehsmLoginLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #102a43;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.ehsmLoginInput {
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.ehsmLoginButton {
+  margin-bottom: 0 !important;
+}
+
+.ehsmLoginButton .sapMBtnContent {
+  font-weight: 600;
+}
+
+.ehsmLoginFooter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(16, 42, 67, 0.08);
+  gap: 0.5rem;
+}
+
+.ehsmLoginFooterIcon {
+  color: #2f80ed;
+  font-size: 1rem;
+}
+
+.ehsmLoginFooterText {
+  font-size: 0.9rem;
+  color: #5e6c84;
+  font-weight: 500;
+  margin: 0;
+}
+
+.ehsmMuted {
+  color: #5d6872;
+}
+
+.ehsmDashboard {
+  background: #f5f9fc;
+}
+
+.ehsmPageContent {
+  width: 100%;
+  padding: 2rem 4rem 3rem;
+  box-sizing: border-box;
+}
+
+.ehsmShellBar {
+  width: 100%;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(47, 128, 237, 0.08);
+  margin-bottom: 1.75rem;
+}
+
+.ehsmBrandBar {
+  gap: 1rem;
+}
+
+.ehsmBrandIcon {
+  min-width: 3rem;
+  min-height: 3rem;
+  border-radius: 0;
+  background: rgba(47, 128, 237, 0.08);
+  color: #2f80ed;
+}
+
+.ehsmBrandText {
+  line-height: 1.2;
+}
+
+.ehsmBrandTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f2940;
+}
+
+.ehsmBrandSubtitle {
+  font-size: 0.85rem;
+  color: #5e6c84;
+}
+
+.ehsmTopNav {
+  gap: 0.75rem;
+}
+
+.ehsmTopNav .sapMBtn {
+  color: #5e6c84;
+}
+
+.ehsmProfileText {
+  font-size: 0.95rem;
+  color: #1f324f;
+  font-weight: 600;
+}
+
+.ehsmWelcome {
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ehsmWelcomeTitle {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #102a43;
+  margin-bottom: 0.35rem;
+}
+
+.ehsmWelcomeSubtitle {
+  font-size: 1rem;
+  color: #5e6c84;
+}
+
+.ehsmUpdated {
+  font-size: 0.95rem;
+  color: #5e6c84;
+}
+
+.ehsmKpiRow {
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ehsmKpiCard {
+  flex: 1;
+  min-width: 14rem;
+  padding: 1.5rem;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+  border-top: 4px solid #2f80ed;
+  border-left: 1px solid rgba(16, 42, 67, 0.08);
+  border-right: 1px solid rgba(16, 42, 67, 0.08);
+  border-bottom: 1px solid rgba(16, 42, 67, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ehsmKpiCardHeader {
+  margin-bottom: 1rem;
+}
+
+.ehsmKpiLabel {
+  font-size: 0.9rem;
+  color: #5e6c84;
+  font-weight: 600;
+}
+
+.ehsmKpiIcon {
+  color: #2f80ed;
+  font-size: 1.2rem;
+}
+
+.ehsmKpiNumber {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #102a43;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ehsmCriticalNumber {
+  color: #d14343;
+}
+
+.ehsmKpiFootnote {
+  font-size: 0.95rem;
+  color: #697586;
+}
+
+.ehsmSection {
+  padding: 1.75rem;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+  border: 1px solid rgba(16, 42, 67, 0.08);
+}
+
+.ehsmTabBar {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.ehsmTabBar .sapMIconTabBar {
+  background: transparent;
+  border: none;
+}
+
+.sapMIconTabBar.ehsmTabBar .sapMIconTabContent {
+  padding: 1.75rem;
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  box-sizing: border-box;
+}
+
+.sapMIconTabBar.ehsmTabBar .sapMIconTabContent > div {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ehsmSectionHeader {
+  margin-bottom: 1.5rem;
+}
+
+.ehsmSectionTitle {
+  color: #102a43;
+}
+
+.ehsmTable {
+  border: none;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.ehsmTable .sapMListTblRow {
+  border-bottom: 1px solid rgba(16, 42, 67, 0.08);
+}
+
+.ehsmTable .sapMListTblRow:last-child {
+  border-bottom: none;
+}
+
+.ehsmTable .sapMListTblCell {
+  padding: 1rem 0.75rem;
+}
+
+.ehsmStatusBadge .sapMObjectStatusText,
+.ehsmStatusBadge .sapMObjectStatusIcon {
+  font-weight: 600;
+}
+
+.ehsmStatusBadge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0;
+}
+
+@media (max-width: 1024px) {
+  .ehsmPageContent {
+    padding: 1.5rem 2.5rem;
+  }
+
+  .ehsmKpiRow {
+    flex-wrap: wrap;
+  }
+
+  .sapMIconTabBar.ehsmTabBar .sapMIconTabContent {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ehsmPageContent {
+    padding: 1rem 1.5rem;
+  }
+
+  .ehsmShellBar,
+  .ehsmWelcome,
+  .ehsmSectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ehsmTopNav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ehsmTopNav .sapMBtn {
+    margin-right: 0.5rem;
+  }
+
+  .ehsmKpiCard {
+    min-width: 100%;
+  }
+
+  .sapMIconTabBar.ehsmTabBar .sapMIconTabContent {
+    padding: 1rem;
+  }
+
+  .ehsmSectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .ehsmSectionHeader .sapMSearchField {
+    width: 100%;
+  }
+}

@@ -1,0 +1,59 @@
+<mvc:View
+  controllerName="newehsm.controller.Login"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Page showHeader="false" class="ehsmLoginPage">
+    <content>
+      <VBox class="ehsmLoginShell" justifyContent="Center" alignItems="Center">
+        <VBox class="ehsmLoginPanel" width="100%">
+          <HBox alignItems="Center" class="ehsmBrand">
+            <Avatar displayShape="Circle" initials="EH" class="ehsmBrandAvatar"/>
+            <VBox>
+              <Title text="EHSM Portal" level="H1" class="ehsmLoginTitle"/>
+              <Text text="Safety Engineer Login" class="ehsmMuted"/>
+            </VBox>
+          </HBox>
+
+          <MessageStrip
+            text="{session>/message}"
+            type="Information"
+            visible="{= !!${session>/message} }"
+            showIcon="true"
+            class="sapUiMediumMarginTop"/>
+
+          <VBox class="sapUiMediumMarginTop">
+            <Label text="Employee ID" labelFor="userIdInput"/>
+            <Input
+              id="userIdInput"
+              value="{login>/userId}"
+              placeholder="Enter Employee ID"
+              maxLength="12"
+              required="true"
+              submit=".onLogin"/>
+          </VBox>
+
+          <VBox class="sapUiSmallMarginTop">
+            <Label text="Password" labelFor="passwordInput"/>
+            <Input
+              id="passwordInput"
+              value="{login>/password}"
+              placeholder="Enter Password"
+              type="Password"
+              required="true"
+              submit=".onLogin"/>
+          </VBox>
+
+          <Button
+            text="Login"
+            type="Emphasized"
+            icon="sap-icon://log"
+            width="100%"
+            class="sapUiMediumMarginTop"
+            busy="{session>/busy}"
+            press=".onLogin"/>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

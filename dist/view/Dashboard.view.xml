@@ -1,0 +1,137 @@
+<mvc:View
+  controllerName="newehsm.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+  <Page title="EHSM Safety Engineer Dashboard" class="ehsmDashboard">
+    <headerContent>
+      <Button icon="sap-icon://refresh" tooltip="Refresh" press=".onRefresh"/>
+      <Button icon="sap-icon://log" tooltip="Logout" press=".onLogout"/>
+    </headerContent>
+    <content>
+      <VBox class="ehsmPageContent">
+        <HBox class="ehsmWelcome" alignItems="Center" justifyContent="SpaceBetween">
+          <VBox>
+            <Title text="Incident Management and Risk Assessment" level="H2"/>
+            <Text text="{= 'Logged in as Employee ID ' + ${session>/userId} }" class="ehsmMuted"/>
+          </VBox>
+          <ObjectStatus
+            text="{= ${dashboard>/lastUpdated} ? 'Updated ' + ${dashboard>/lastUpdated} : 'Ready' }"
+            state="Information"/>
+        </HBox>
+
+        <FlexBox wrap="Wrap" class="ehsmKpiRow">
+          <GenericTile header="Total Incidents" frameType="OneByOne" class="ehsmKpiTile">
+            <TileContent>
+              <NumericContent value="{dashboard>/incidentCount}" icon="sap-icon://incident"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="Open Incidents" frameType="OneByOne" class="ehsmKpiTile">
+            <TileContent>
+              <NumericContent value="{dashboard>/openIncidentCount}" valueColor="Critical" icon="sap-icon://alert"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="Total Risks" frameType="OneByOne" class="ehsmKpiTile">
+            <TileContent>
+              <NumericContent value="{dashboard>/riskCount}" icon="sap-icon://shield"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="Open Risks" frameType="OneByOne" class="ehsmKpiTile">
+            <TileContent>
+              <NumericContent value="{dashboard>/openRiskCount}" valueColor="Critical" icon="sap-icon://warning"/>
+            </TileContent>
+          </GenericTile>
+        </FlexBox>
+
+        <IconTabBar expandable="false" class="sapUiMediumMarginTop">
+          <items>
+            <IconTabFilter text="Incidents" icon="sap-icon://incident" key="incidents" count="{dashboard>/incidentCount}">
+              <Table
+                id="incidentTable"
+                items="{dashboard>/incidents}"
+                growing="true"
+                growingThreshold="20"
+                busy="{session>/busy}"
+                noDataText="No incidents found">
+                <headerToolbar>
+                  <OverflowToolbar>
+                    <Title text="Incident History" level="H3"/>
+                    <ToolbarSpacer/>
+                    <SearchField width="18rem" search=".onIncidentSearch" liveChange=".onIncidentSearch"/>
+                  </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                  <Column width="6rem"><Text text="ID"/></Column>
+                  <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Title"/></Column>
+                  <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Category"/></Column>
+                  <Column><Text text="Status"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created By"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created On"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Reporting Source"/></Column>
+                </columns>
+                <items>
+                  <ColumnListItem type="Active">
+                    <cells>
+                      <ObjectIdentifier title="{dashboard>IncidentID}"/>
+                      <Text text="{dashboard>Title}"/>
+                      <Text text="{dashboard>CategoryText}"/>
+                      <ObjectStatus
+                        text="{dashboard>StatusText}"
+                        state="{path: 'dashboard>StatusText', formatter: '.formatter.statusState'}"/>
+                      <Text text="{dashboard>CreatedBy}"/>
+                      <Text text="{path: 'dashboard>CreatedOn', formatter: '.formatter.sapDateTime'}"/>
+                      <Text text="{dashboard>ReportingSource}"/>
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </IconTabFilter>
+
+            <IconTabFilter text="Risks" icon="sap-icon://shield" key="risks" count="{dashboard>/riskCount}">
+              <Table
+                id="riskTable"
+                items="{dashboard>/risks}"
+                growing="true"
+                growingThreshold="20"
+                busy="{session>/busy}"
+                noDataText="No risks found">
+                <headerToolbar>
+                  <OverflowToolbar>
+                    <Title text="Risk Assessment" level="H3"/>
+                    <ToolbarSpacer/>
+                    <SearchField width="18rem" search=".onRiskSearch" liveChange=".onRiskSearch"/>
+                  </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                  <Column width="6rem"><Text text="ID"/></Column>
+                  <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Risk Title"/></Column>
+                  <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Risk Type"/></Column>
+                  <Column><Text text="Status"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Location"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created By"/></Column>
+                  <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created On"/></Column>
+                </columns>
+                <items>
+                  <ColumnListItem type="Active">
+                    <cells>
+                      <ObjectIdentifier title="{dashboard>RiskID}"/>
+                      <Text text="{dashboard>RiskTitle}"/>
+                      <ObjectStatus text="{dashboard>RiskType}" state="Information"/>
+                      <ObjectStatus
+                        text="{dashboard>StatusText}"
+                        state="{path: 'dashboard>StatusText', formatter: '.formatter.statusState'}"/>
+                      <Text text="{dashboard>Location}"/>
+                      <Text text="{dashboard>CreatedBy}"/>
+                      <Text text="{path: 'dashboard>CreatedOn', formatter: '.formatter.sapDateTime'}"/>
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </IconTabFilter>
+          </items>
+        </IconTabBar>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

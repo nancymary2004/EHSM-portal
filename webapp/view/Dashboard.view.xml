@@ -1,0 +1,162 @@
+<mvc:View
+  controllerName="newehsm.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+  <Page showHeader="false" class="ehsmDashboard">
+    <content>
+      <VBox class="ehsmPageContent">
+        <HBox class="ehsmShellBar" alignItems="Center" justifyContent="SpaceBetween">
+          <HBox class="ehsmBrandBar" alignItems="Center" justifyContent="Start">
+            <Button type="Transparent" icon="sap-icon://shield" class="ehsmBrandIcon" enabled="false"/>
+            <VBox class="ehsmBrandText">
+              <Text text="EHSM" class="ehsmBrandTitle"/>
+              <Text text="Safety Engineer Portal" class="ehsmBrandSubtitle"/>
+            </VBox>
+          </HBox>
+
+          <HBox class="ehsmTopNav" alignItems="Center" justifyContent="End">
+            <Button type="Transparent" icon="sap-icon://employee" tooltip="Profile"/>
+            <Text text="{= 'Employee ID ' + ${session>/userId}}" class="ehsmProfileText"/>
+          </HBox>
+        </HBox>
+
+        <HBox class="ehsmWelcome" alignItems="Center" justifyContent="SpaceBetween">
+          <VBox>
+            <Title text="{= 'Welcome, Employee ID ' + ${session>/userId}}" level="H1" class="ehsmWelcomeTitle"/>
+            <Text text="Incident Management and Risk Assessment" class="ehsmWelcomeSubtitle"/>
+          </VBox>
+        </HBox>
+
+        <HBox class="ehsmKpiRow" alignItems="Stretch" justifyContent="SpaceBetween">
+          <VBox class="ehsmKpiCard">
+            <HBox alignItems="Center" justifyContent="SpaceBetween" class="ehsmKpiCardHeader">
+              <Text text="Total Incidents" class="ehsmKpiLabel"/>
+              <core:Icon src="sap-icon://incident" class="ehsmKpiIcon"/>
+            </HBox>
+            <Text text="{dashboard>/incidentCount}" class="ehsmKpiNumber"/>
+            <Text text="All reported incidents" class="ehsmKpiFootnote"/>
+          </VBox>
+
+          <VBox class="ehsmKpiCard">
+            <HBox alignItems="Center" justifyContent="SpaceBetween" class="ehsmKpiCardHeader">
+              <Text text="Open Incidents" class="ehsmKpiLabel"/>
+              <core:Icon src="sap-icon://alert" class="ehsmKpiIcon"/>
+            </HBox>
+            <Text text="{dashboard>/openIncidentCount}" class="ehsmKpiNumber ehsmCriticalNumber"/>
+            <Text text="Currently open incidents" class="ehsmKpiFootnote"/>
+          </VBox>
+
+          <VBox class="ehsmKpiCard">
+            <HBox alignItems="Center" justifyContent="SpaceBetween" class="ehsmKpiCardHeader">
+              <Text text="Total Risks" class="ehsmKpiLabel"/>
+              <core:Icon src="sap-icon://shield" class="ehsmKpiIcon"/>
+            </HBox>
+            <Text text="{dashboard>/riskCount}" class="ehsmKpiNumber"/>
+            <Text text="All identified risks" class="ehsmKpiFootnote"/>
+          </VBox>
+
+          <VBox class="ehsmKpiCard">
+            <HBox alignItems="Center" justifyContent="SpaceBetween" class="ehsmKpiCardHeader">
+              <Text text="Open Risks" class="ehsmKpiLabel"/>
+              <core:Icon src="sap-icon://warning" class="ehsmKpiIcon"/>
+            </HBox>
+            <Text text="{dashboard>/openRiskCount}" class="ehsmKpiNumber ehsmCriticalNumber"/>
+            <Text text="Risks requiring attention" class="ehsmKpiFootnote"/>
+          </VBox>
+        </HBox>
+
+        <IconTabBar expandable="false" selectedKey="incidents" class="ehsmTabBar">
+          <items>
+            <IconTabFilter text="Incidents" icon="sap-icon://incident" key="incidents" count="{dashboard>/incidentCount}">
+                <VBox>
+                  <HBox class="ehsmSectionHeader" alignItems="Center" justifyContent="SpaceBetween">
+                    <Title text="Incident History" level="H3" class="ehsmSectionTitle"/>
+                    <SearchField width="20rem" placeholder="Search incidents..." search=".onIncidentSearch" liveChange=".onIncidentSearch"/>
+                  </HBox>
+                  <Table
+                    id="incidentTable"
+                    items="{dashboard>/incidents}"
+                    growing="true"
+                    growingThreshold="20"
+                    busy="{session>/busy}"
+                    noDataText="No incidents found"
+                    class="ehsmTable"
+                    width="100%">
+                    <columns>
+                      <Column width="6rem"><Text text="ID"/></Column>
+                      <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Title"/></Column>
+                      <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Category"/></Column>
+                      <Column><Text text="Status"/></Column>
+                      <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created By"/></Column>
+                      <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created On"/></Column>
+                      <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Reporting Source"/></Column>
+                    </columns>
+                    <items>
+                      <ColumnListItem type="Active" class="ehsmTableRow">
+                        <cells>
+                          <Text text="{dashboard>IncidentID}"/>
+                          <Text text="{dashboard>Title}"/>
+                          <Text text="{dashboard>CategoryText}"/>
+                          <ObjectStatus
+                            text="{dashboard>StatusText}"
+                            state="{path: 'dashboard>StatusText', formatter: '.formatter.statusState'}"
+                            class="ehsmStatusBadge"/>
+                          <Text text="{dashboard>CreatedBy}"/>
+                          <Text text="{path: 'dashboard>CreatedOn', formatter: '.formatter.sapDateTime'}"/>
+                          <Text text="{dashboard>ReportingSource}"/>
+                        </cells>
+                      </ColumnListItem>
+                    </items>
+                  </Table>
+                </VBox>
+              </IconTabFilter>
+            <IconTabFilter text="Risks" icon="sap-icon://shield" key="risks" count="{dashboard>/riskCount}">
+                <VBox>
+                  <HBox class="ehsmSectionHeader" alignItems="Center" justifyContent="SpaceBetween">
+                    <Title text="Risk Assessment" level="H3" class="ehsmSectionTitle"/>
+                    <SearchField width="20rem" placeholder="Search risks..." search=".onRiskSearch" liveChange=".onRiskSearch"/>
+                  </HBox>
+                  <Table
+                    id="riskTable"
+                    items="{dashboard>/risks}"
+                    growing="true"
+                    growingThreshold="20"
+                    busy="{session>/busy}"
+                    noDataText="No risks found"
+                    class="ehsmTable"
+                    width="100%">
+                    <columns>
+                      <Column width="6rem"><Text text="ID"/></Column>
+                      <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Risk Title"/></Column>
+                      <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Risk Type"/></Column>
+                      <Column><Text text="Status"/></Column>
+                      <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created By"/></Column>
+                      <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Created On"/></Column>
+                    </columns>
+                    <items>
+                      <ColumnListItem type="Active" class="ehsmTableRow">
+                        <cells>
+                          <Text text="{dashboard>RiskID}"/>
+                          <Text text="{dashboard>RiskTitle}"/>
+                          <Text text="{dashboard>RiskType}"/>
+                          <ObjectStatus
+                            text="{dashboard>StatusText}"
+                            state="{path: 'dashboard>StatusText', formatter: '.formatter.statusState'}"
+                            class="ehsmStatusBadge"/>
+                          <Text text="{dashboard>CreatedBy}"/>
+                          <Text text="{path: 'dashboard>CreatedOn', formatter: '.formatter.sapDateTime'}"/>
+                        </cells>
+                      </ColumnListItem>
+                    </items>
+                  </Table>
+                </VBox>
+              </IconTabFilter>
+            </items>
+          </IconTabBar>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
